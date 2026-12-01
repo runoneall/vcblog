@@ -34,10 +34,11 @@ export default {
             <fieldset>
               <legend>{i18n_title}</legend>
 
-              <input class="hidden" type="text" name="name" value={name} />
+              <label>文章名称</label>
+              <input type="text" name="name" value={name} readonly />
 
               <button type="submit" class="btn-error">
-                {i18n.delete_form.confirm.replaceAll("${name}", name)}
+                {i18n.delete_form.confirm}
               </button>
             </fieldset>
           </form>

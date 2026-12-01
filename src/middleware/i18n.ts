@@ -66,7 +66,7 @@ const i18n_data: Record<string, UseI18n["i18n"]> = {
       submit: "Save",
     },
     delete_form: {
-      confirm: "I confirm to delete ${name}",
+      confirm: "I confirm to delete",
     },
   },
 
@@ -132,7 +132,7 @@ const i18n_data: Record<string, UseI18n["i18n"]> = {
       submit: "保存",
     },
     delete_form: {
-      confirm: "我确认删除 ${name}",
+      confirm: "我确认删除",
     },
   },
 };
