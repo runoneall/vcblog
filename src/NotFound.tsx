@@ -4,10 +4,10 @@ import { Context } from "@/types";
 
 export default (() => {
   const c: Context = useRequestContext();
-  const { i18n, config } = c.var;
+  const { cache, i18n, config } = c.var;
 
   c.status(404);
-
+  cache({ no_cache: true });
   return (
     <>
       <title>

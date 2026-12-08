@@ -5,7 +5,7 @@ import { StorageTable } from "@/types/db";
 
 export default (format: "rss" | "atom") => {
   return async (c: Context) => {
-    const { i18n, protocol, host, db, config } = c.var;
+    const { cache, i18n, protocol, host, db, config } = c.var;
 
     const feed = new Feed({
       title: config.site_name,
@@ -39,6 +39,7 @@ export default (format: "rss" | "atom") => {
       });
     });
 
+    cache({ max_age: 1800, s_max_age: 3600 });
     return serveFeed(c, feed, { format });
   };
 };

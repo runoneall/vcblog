@@ -10,6 +10,7 @@ import edit from "@/edit";
 import feed from "@/feed";
 import login from "@/login";
 import auth from "@/middleware/auth";
+import cache from "@/middleware/cache";
 import config from "@/middleware/config";
 import db from "@/middleware/db";
 import i18n from "@/middleware/i18n";
@@ -23,6 +24,7 @@ import sitemap from "@/sitemap";
 import { Environment } from "@/types";
 
 const app = new Hono<Environment>();
+app.use(cache);
 app.use(i18n);
 app.use(proxy);
 app.use(db);

@@ -13,7 +13,7 @@ import { StorageTable } from "@/types/db";
 
 export default (async ({ name }) => {
   const c: Context = useRequestContext();
-  const { i18n, host, db, config, authed } = c.var;
+  const { cache, i18n, host, db, config, authed } = c.var;
 
   const result = await db
     .select()
@@ -113,6 +113,7 @@ export default (async ({ name }) => {
     },
   });
 
+  cache({ max_age: 300, s_max_age: 3600 });
   return (
     <>
       <title>

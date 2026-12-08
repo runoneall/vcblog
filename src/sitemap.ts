@@ -4,7 +4,7 @@ import { Context } from "@/types";
 import { StorageTable } from "@/types/db";
 
 export default async (c: Context) => {
-  const { protocol, host, db } = c.var;
+  const { cache, protocol, host, db } = c.var;
 
   const result = await db
     .select({
@@ -21,6 +21,7 @@ export default async (c: Context) => {
   const stream = new SitemapStream({ hostname: `${protocol}://${host}` });
   const xml = await streamToPromise(Readable.from(links).pipe(stream));
 
+  cache({ max_age: 3600, s_max_age: 86400 });
   return c.body(xml.toString(), 200, {
     "Content-Type": "application/xml; charset=utf-8",
   });

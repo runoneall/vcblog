@@ -7,8 +7,9 @@ import form from "@/util/form";
 export default {
   Form: (() => {
     const c: Context = useRequestContext();
-    const { i18n, config } = c.var;
+    const { cache, i18n, config } = c.var;
 
+    cache({ no_cache: true });
     return (
       <>
         <title>

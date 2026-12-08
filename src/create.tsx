@@ -8,12 +8,13 @@ import form from "@/util/form";
 export default {
   Form: (() => {
     const c: Context = useRequestContext();
-    const { i18n, config } = c.var;
+    const { cache, i18n, config } = c.var;
 
     let { type } = c.req.query();
     type = type === "page" ? "page" : "post";
     const i18n_title = i18n.title.create[type as "post" | "page"];
 
+    cache({ no_cache: true });
     return (
       <>
         <title>

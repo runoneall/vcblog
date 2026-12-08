@@ -9,7 +9,7 @@ import form from "@/util/form";
 export default {
   Form: (async () => {
     const c: Context = useRequestContext();
-    const { i18n, db, config } = c.var;
+    const { cache, i18n, db, config } = c.var;
 
     const { name: old_name } = c.req.query();
     const result = await db
@@ -21,6 +21,7 @@ export default {
     if (!result) return <NotFound />;
     const i18n_title = i18n.title.edit[result.type];
 
+    cache({ no_cache: true });
     return (
       <>
         <title>

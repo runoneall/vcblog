@@ -7,7 +7,7 @@ import { StorageTable } from "@/types/db";
 
 export default (async ({ keyword }) => {
   const c: Context = useRequestContext();
-  const { i18n, db, config } = c.var;
+  const { cache, i18n, db, config } = c.var;
 
   const keyword_sql = `%${keyword}%`;
   const results = await db
@@ -32,6 +32,7 @@ export default (async ({ keyword }) => {
 
   if (results.length === 0) return <NotFound />;
 
+  cache({ max_age: 300, s_max_age: 600 });
   return (
     <>
       <title>

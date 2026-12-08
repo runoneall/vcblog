@@ -7,7 +7,7 @@ import { StorageTable } from "@/types/db";
 
 export default (async ({ page }) => {
   const c: Context = useRequestContext();
-  const { i18n, db, config } = c.var;
+  const { cache, i18n, db, config } = c.var;
 
   const total_page = Math.ceil(
     (await db.$count(StorageTable, eq(StorageTable.type, "post"))) /
@@ -31,6 +31,7 @@ export default (async ({ page }) => {
 
   if (posts.length === 0) return <NotFound />;
 
+  cache({ max_age: 60, s_max_age: 300 });
   return (
     <>
       {page === 1 ? (
