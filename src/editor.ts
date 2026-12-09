@@ -53,6 +53,14 @@ document
           doc: editor.value,
           extensions: [
             basicSetup,
+
+            EditorView.lineWrapping,
+            EditorView.theme({
+              ".cm-lineWrapping": {
+                wordBreak: "break-all",
+              },
+            }),
+
             theme_compartment.of(theme_extension()),
             language_extension(editor.dataset.language),
 
