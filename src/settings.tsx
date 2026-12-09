@@ -1,5 +1,6 @@
 import { FC } from "hono/jsx";
 import { useRequestContext } from "hono/jsx-renderer";
+import { Script } from "vite-ssr-components/hono";
 import { Context } from "@/types";
 import { ConfigTable } from "@/types/db";
 import form from "@/util/form";
@@ -38,16 +39,22 @@ export default {
             />
 
             <label>{i18n.settings_form.extra_css}</label>
-            <textarea name="extra_css">{config.extra_css}</textarea>
+            <textarea name="extra_css" data-editor data-language="css">
+              {config.extra_css}
+            </textarea>
 
             <label>{i18n.settings_form.extra_js}</label>
-            <textarea name="extra_js">{config.extra_js}</textarea>
+            <textarea name="extra_js" data-editor data-language="javascript">
+              {config.extra_js}
+            </textarea>
 
             <button type="submit" class="btn-wide">
               {i18n.settings_form.submit}
             </button>
           </fieldset>
         </form>
+
+        <Script src="/src/editor.ts" />
       </>
     );
   }) as FC<{}>,

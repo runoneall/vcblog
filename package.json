@@ -10,8 +10,15 @@
     "format": "$npx_execpath prettier --write ."
   },
   "dependencies": {
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/state": "^6.7.6",
     "@comark/html": "^0.9.0",
+    "@fsegurai/codemirror-theme-github-dark": "^6.5.0",
+    "@fsegurai/codemirror-theme-github-light": "^6.5.0",
     "@tailwindcss/typography": "^0.5.20",
+    "codemirror": "^6.0.2",
     "comark-links": "^0.10.1",
     "daisyui": "^5.7.50",
     "drizzle-orm": "^1.0.0-rc.5",

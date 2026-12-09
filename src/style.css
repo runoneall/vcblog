@@ -3,28 +3,28 @@
 @plugin "daisyui";
 
 @layer components {
-  textarea {
-    @apply textarea field-sizing-content w-full overflow-auto font-mono break-all whitespace-pre-wrap;
-  }
-
-  button[type="submit"] {
-    @apply btn btn-neutral mt-4;
-  }
-
-  fieldset {
+  form fieldset {
     @apply fieldset bg-base-200 border-base-300 rounded-box mb-2 w-xs border p-4;
   }
 
-  fieldset > legend {
+  form legend {
     @apply fieldset-legend;
   }
 
-  label:not([class]) {
+  form label:not([class]) {
     @apply label;
   }
 
-  fieldset > input {
+  form input {
     @apply input;
+  }
+
+  form textarea {
+    @apply hidden;
+  }
+
+  form button {
+    @apply btn btn-neutral mt-4;
   }
 }
 

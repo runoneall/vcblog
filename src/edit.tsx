@@ -1,6 +1,7 @@
 import { and, eq, ne, or } from "drizzle-orm";
 import { FC } from "hono/jsx";
 import { useRequestContext } from "hono/jsx-renderer";
+import { Script } from "vite-ssr-components/hono";
 import NotFound from "@/NotFound";
 import { Context } from "@/types";
 import { StorageTable } from "@/types/db";
@@ -56,13 +57,17 @@ export default {
             <input type="text" name="title" value={result.title} />
 
             <label>{i18n.edit_form.content}</label>
-            <textarea name="content">{result.content}</textarea>
+            <textarea name="content" data-editor data-language="markdown">
+              {result.content}
+            </textarea>
 
             <button type="submit" class="btn-wide">
               {i18n.edit_form.submit}
             </button>
           </fieldset>
         </form>
+
+        <Script src="/src/editor.ts" />
       </>
     );
   }) as FC<{}>,
