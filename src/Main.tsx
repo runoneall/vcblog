@@ -57,7 +57,7 @@ export default (async ({ page }) => {
         ))}
       </ul>
 
-      {total_page > 1 && (
+      {total_page > 1 ? (
         <div class="join flex-center my-6 font-mono">
           {(() => {
             const max = 9;
@@ -117,6 +117,8 @@ export default (async ({ page }) => {
             );
           })()}
         </div>
+      ) : (
+        <div class="mb-3" />
       )}
     </>
   );
