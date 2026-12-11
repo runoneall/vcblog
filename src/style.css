@@ -3,27 +3,27 @@
 @plugin "daisyui";
 
 @layer components {
-  form fieldset {
+  form > fieldset {
     @apply fieldset bg-base-200 border-base-300 rounded-box mb-2 w-xs border p-4;
   }
 
-  form legend {
+  form > fieldset > legend {
     @apply fieldset-legend;
   }
 
-  form label:not([class]) {
+  form > fieldset > label {
     @apply label;
   }
 
-  form input {
+  form > fieldset > input {
     @apply input;
   }
 
-  form textarea {
+  form > fieldset > textarea {
     @apply hidden;
   }
 
-  form button {
+  form > fieldset > button {
     @apply btn btn-neutral mt-4;
   }
 }
