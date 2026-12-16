@@ -5,7 +5,7 @@ import { Link, ViteClient } from "vite-ssr-components/hono";
 import { Context } from "@/types";
 import { StorageTable } from "@/types/db";
 
-export const renderer = jsxRenderer(async ({ children }) => {
+export default jsxRenderer(async ({ children }) => {
   const c: Context = useRequestContext();
   const { i18n, db, config, authed } = c.var;
 

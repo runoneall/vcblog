@@ -15,7 +15,7 @@ import config from "@/middleware/config";
 import db from "@/middleware/db";
 import i18n from "@/middleware/i18n";
 import proxy from "@/middleware/proxy";
-import { renderer } from "@/middleware/renderer";
+import renderer from "@/middleware/renderer";
 import storage from "@/middleware/storage";
 import robots from "@/robots";
 import settings from "@/settings";
