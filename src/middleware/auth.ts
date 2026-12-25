@@ -7,12 +7,6 @@ import { hash_eq_hash } from "@/util/password";
 export const needauth = async (c: Context, next: Next) =>
   c.var.authed ? await next() : c.redirect("/login");
 
-export const authstatus = (c: Context) => {
-  const { cache, authed } = c.var;
-  cache({ no_cache: true });
-  return c.json(authed);
-};
-
 export const set_auth = (c: Context) => {
   const { config } = c.var;
   const key = aes256gcmkey(config.password_hash);
@@ -22,6 +16,14 @@ export const set_auth = (c: Context) => {
     sameSite: "strict",
     maxAge: 24 * 60 * 60,
   });
+};
+
+export const authstatus = (c: Context) => {
+  const { cache, authed } = c.var;
+
+  if (authed) set_auth(c);
+  cache({ no_cache: true });
+  return c.json(authed);
 };
 
 export default async (c: Context, next: Next) => {
@@ -43,7 +45,5 @@ export default async (c: Context, next: Next) => {
   })();
 
   c.set("authed", authed);
-  if (authed) set_auth(c);
-
   return await next();
 };
