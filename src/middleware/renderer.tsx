@@ -1,13 +1,13 @@
 import { eq } from "drizzle-orm";
 import { raw } from "hono/html";
 import { jsxRenderer, useRequestContext } from "hono/jsx-renderer";
-import { Link, ViteClient } from "vite-ssr-components/hono";
+import { Link, Script, ViteClient } from "vite-ssr-components/hono";
 import { Context } from "@/types";
 import { StorageTable } from "@/types/db";
 
 export default jsxRenderer(async ({ children }) => {
   const c: Context = useRequestContext();
-  const { i18n, db, config, authed } = c.var;
+  const { i18n, db, config } = c.var;
 
   const pages = await db
     .select({
@@ -39,6 +39,9 @@ export default jsxRenderer(async ({ children }) => {
           title="Atom"
         />
         <ViteClient />
+        <script id="__I18N_DATA__" type="application/json">
+          {raw(JSON.stringify(i18n))}
+        </script>
         <Link href="/src/style.css" rel="stylesheet" />
         <style>{raw(config.extra_css)}</style>
       </head>
@@ -110,33 +113,17 @@ export default jsxRenderer(async ({ children }) => {
           <div class="drawer-side md:max-h-fit">
             <label for="drawer-toggle" class="drawer-overlay" />
 
-            <ul class="menu bg-base-200 min-h-full w-54 p-4 md:min-h-fit md:bg-inherit">
+            <ul
+              id="sidemenu"
+              class="menu bg-base-200 min-h-full w-54 p-4 md:min-h-fit md:bg-inherit"
+            >
               {pages.map((page) => (
                 <li>
                   <a href={`/${page.name}`}>{page.title}</a>
                 </li>
               ))}
 
-              {authed ? (
-                <>
-                  <li>
-                    <a href="/change-password">{i18n.title.change_password}</a>
-                  </li>
-                  <li>
-                    <a href="/settings">{i18n.title.settings}</a>
-                  </li>
-                  <li>
-                    <a href="/create?type=post">{i18n.title.create.post}</a>
-                  </li>
-                  <li>
-                    <a href="/create?type=page">{i18n.title.create.page}</a>
-                  </li>
-                </>
-              ) : (
-                <li>
-                  <a href="/login">{i18n.title.login}</a>
-                </li>
-              )}
+              <Script src="/src/sidemenulinks.tsx" />
             </ul>
           </div>
         </div>
