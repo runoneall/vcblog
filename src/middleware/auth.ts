@@ -7,7 +7,7 @@ import { hash_eq_hash } from "@/util/password";
 export const needauth = async (c: Context, next: Next) =>
   c.var.authed ? await next() : c.redirect("/login");
 
-export const set_auth = (c: Context) => {
+export const setauth = (c: Context) => {
   const { config } = c.var;
   const key = aes256gcmkey(config.password_hash);
 
@@ -21,7 +21,7 @@ export const set_auth = (c: Context) => {
 export const authstatus = (c: Context) => {
   const { cache, authed } = c.var;
 
-  if (authed) set_auth(c);
+  if (authed) setauth(c);
   cache({ no_cache: true });
   return c.json(authed);
 };
