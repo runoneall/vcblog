@@ -40,6 +40,6 @@ export default (format: "rss" | "atom") => {
     });
 
     cache({ max_age: 1800, s_max_age: 3600 });
-    return serveFeed(c, feed, { format });
+    return serveFeed(c, feed, { format, cacheControl: false });
   };
 };
