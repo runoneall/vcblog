@@ -2,9 +2,9 @@
   "name": "vcblog",
   "type": "module",
   "scripts": {
-    "dev": "npx vite",
+    "dev": "npx vite --host",
     "build": "npx vite build",
-    "preview": "npm run build && npx vite preview",
+    "preview": "npm run build && npx vite preview --host",
     "deploy": "npm run build && npx wrangler deploy",
     "check": "npx tsc",
     "format": "npx prettier --write ."
