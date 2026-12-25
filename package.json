@@ -2,12 +2,12 @@
   "name": "vcblog",
   "type": "module",
   "scripts": {
-    "dev": "$npx_execpath vite",
-    "build": "$npx_execpath vite build",
-    "preview": "$npm_execpath run build && $npx_execpath vite preview",
-    "deploy": "$npm_execpath run build && $npx_execpath wrangler deploy",
-    "check": "$npx_execpath tsc",
-    "format": "$npx_execpath prettier --write ."
+    "dev": "npx vite",
+    "build": "npx vite build",
+    "preview": "npm run build && npx vite preview",
+    "deploy": "npm run build && npx wrangler deploy",
+    "check": "npx tsc",
+    "format": "npx prettier --write ."
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",
