@@ -4,6 +4,9 @@
   "compatibility_date": "2025-08-03",
   "compatibility_flags": ["nodejs_compat"],
   "main": "./src/index.tsx",
+  "cache": {
+    "enabled": true,
+  },
   "d1_databases": [
     {
       "binding": "db",
