@@ -7,13 +7,14 @@ import { raw } from "hono/html";
 import { FC } from "hono/jsx";
 import { useRequestContext } from "hono/jsx-renderer";
 import { githubDark, githubLight } from "rangi/themes";
+import { Script } from "vite-ssr-components/hono";
 import NotFound from "@/NotFound";
 import { Context } from "@/types";
 import { StorageTable } from "@/types/db";
 
 export default (async ({ name }) => {
   const c: Context = useRequestContext();
-  const { cache, i18n, host, db, config, authed } = c.var;
+  const { cache, host, db, config } = c.var;
 
   const result = await db
     .select()
@@ -121,26 +122,16 @@ export default (async ({ name }) => {
       </title>
 
       <div class="card bg-base-100 rounded-none">
-        <div class="card-body">
+        <div
+          id="view-body"
+          data-name={result.name}
+          data-type={result.type}
+          class="card-body"
+        >
           <h2 class="card-title">{result.title}</h2>
           <div class="prose max-w-none">{raw(html)}</div>
 
-          {authed && (
-            <div class="card-actions justify-end">
-              <a
-                class="btn btn-link btn-warning"
-                href={`/edit?name=${result.name}`}
-              >
-                {i18n.title.edit[result.type]}
-              </a>
-              <a
-                class="btn btn-link btn-error"
-                href={`/delete?name=${result.name}`}
-              >
-                {i18n.title.delete[result.type]}
-              </a>
-            </div>
-          )}
+          <Script src="/src/viewlinks.tsx" />
         </div>
       </div>
     </>
