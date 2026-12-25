@@ -7,7 +7,7 @@ import { hash_eq_hash } from "@/util/password";
 export const needauth = async (c: Context, next: Next) =>
   c.var.authed ? await next() : c.redirect("/login");
 
-export const auth_status = (c: Context) => {
+export const authstatus = (c: Context) => {
   const { cache, authed } = c.var;
   cache({ no_cache: true });
   return c.json(authed);

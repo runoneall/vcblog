@@ -2,6 +2,7 @@
 import { raw } from "hono/html";
 import { UseAuth } from "@/types/auth";
 import { UseI18n } from "@/types/i18n";
+import authstatus from "@/util/authstatus";
 
 (async () => {
   const __I18N_DATA__ =
@@ -10,7 +11,7 @@ import { UseI18n } from "@/types/i18n";
   if (!__I18N_DATA__ || !sidemenu) return;
 
   const i18n: UseI18n["i18n"] = JSON.parse(__I18N_DATA__.innerText);
-  const authed: UseAuth["authed"] = await (await fetch("/auth-status")).json();
+  const authed: UseAuth["authed"] = await authstatus;
 
   sidemenu.innerHTML += raw(
     authed ? (

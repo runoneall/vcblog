@@ -9,7 +9,7 @@ import _delete from "@/delete";
 import edit from "@/edit";
 import feed from "@/feed";
 import login from "@/login";
-import auth, { auth_status, needauth } from "@/middleware/auth";
+import auth, { authstatus, needauth } from "@/middleware/auth";
 import cache from "@/middleware/cache";
 import config from "@/middleware/config";
 import db from "@/middleware/db";
@@ -36,7 +36,7 @@ app.get("/robots.txt", robots);
 app.get("/sitemap.xml", sitemap);
 app.get("/rss.xml", feed("rss"));
 app.get("/atom.xml", feed("atom"));
-app.get("/auth-status", auth_status);
+app.get("/authstatus", authstatus);
 
 app.get("/:page{[1-9][0-9]*}?", (c) => {
   const page = Number(c.req.param("page")) || 1;
